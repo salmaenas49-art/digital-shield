@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درعك الرقمي | Digital Shield</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#090d20;color:white}
+header{background:#171d3c;padding:25px;text-align:center}
+header h1{color:#a98aff;font-size:30px}
+.container{max-width:900px;margin:auto;padding:20px}
+.hero{text-align:center;padding:30px 10px}
+.hero h2{color:#b59aff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card,.page{background:#171d3c;border:1px solid #444b78;border-radius:16px;padding:20px}
+.card{text-align:center}
+.card h3{color:#b59aff}
+button{background:#8058df;color:white;border:0;padding:12px 20px;border-radius:10px;cursor:pointer;font-size:16px;margin-top:10px}
+.page{display:none;margin-top:20px}
+.page.active{display:block}
+input,textarea{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:0}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>🛡️ درعك الرقمي</h1>
+<p>DIGITAL SHIELD</p>
+<p>معًا نحو عالم رقمي أكثر أمانًا</p>
+</header>
+
+<div class="container">
+<div id="home">
+<div class="hero">
+<h2>أمانك الرقمي يبدأ من هنا</h2>
+<p>اكتشف وتعلم كيف تحمي نفسك وبياناتك على الإنترنت.</p>
+</div>
+<div class="cards">
+<div class="card"><h3>🔐 الأمان الإلكتروني</h3><p>تعلم أساسيات حماية حساباتك.</p><button onclick="showPage('security')">ابدأ الآن</button></div>
+<div class="card"><h3>🎣 التصيد الإلكتروني</h3><p>تعرف على الرسائل والروابط المشبوهة.</p><button onclick="showPage('phishing')">اكتشف المزيد</button></div>
+<div class="card"><h3>🔑 كلمات المرور</h3><p>تعلم كيفية إنشاء كلمة مرور قوية.</p><button onclick="showPage('password')">تعلم الآن</button></div>
+<div class="card"><h3>📱 الخصوصية الرقمية</h3><p>احمِ بياناتك ومعلوماتك الشخصية.</p><button onclick="showPage('privacy')">اعرف أكثر</button></div>
+<div class="card"><h3>🧠 اختبر معلوماتك</h3><p>اختبر معرفتك بالأمان الرقمي.</p><button onclick="showPage('quiz')">ابدأ الاختبار</button></div>
+<div class="card"><h3>📩 تواصل معنا</h3><p>أرسل لنا اقتراحاتك وأسئلتك.</p><button onclick="showPage('contact')">تواصل</button></div>
+</div>
+</div>
+
+<div id="security" class="page"><h2>🔐 الأمان الإلكتروني</h2><p>هو حماية الأجهزة والحسابات والبيانات من الوصول غير المصرح به.</p><ul><li>لا تشارك بيانات الدخول.</li><li>حدّث تطبيقاتك باستمرار.</li><li>فعّل التحقق بخطوتين.</li><li>تجنب الشبكات غير الموثوقة.</li></ul><button onclick="showPage('home')">الرئيسية</button></div>
+
+<div id="phishing" class="page"><h2>🎣 التصيد الإلكتروني</h2><p>محاولة خداعك للحصول على معلوماتك الشخصية.</p><ul><li>تأكد من عنوان المرسل.</li><li>لا تضغط على الروابط الغريبة.</li><li>لا ترسل كلمات المرور لأي شخص.</li><li>تحقق من الموقع قبل تسجيل الدخول.</li></ul><button onclick="showPage('home')">الرئيسية</button></div>
+
+<div id="password" class="page"><h2>🔑 كلمات المرور</h2><p>استخدم كلمات مرور طويلة وفريدة لكل حساب.</p><ul><li>لا تستخدم تاريخ ميلادك.</li><li>لا تكرر كلمة المرور.</li><li>استخدم مدير كلمات مرور موثوقًا.</li><li>فعّل المصادقة الثنائية.</li></ul><button onclick="showPage('home')">الرئيسية</button></div>
+
+<div id="privacy" class="page"><h2>📱 الخصوصية الرقمية</h2><p>بياناتك الشخصية ملكك، احرص على حمايتها.</p><ul><li>راجع أذونات التطبيقات.</li><li>لا تنشر عنوانك أو بياناتك الخاصة.</li><li>اضبط إعدادات الخصوصية.</li><li>فكر قبل مشاركة أي معلومة.</li></ul><button onclick="showPage('home')">الرئيسية</button></div>
+
+<div id="quiz" class="page"><h2>🧠 اختبار الأمان الرقمي</h2><p>هل يجب مشاركة كلمة المرور مع صديق؟</p><button onclick="answer(false)">نعم</button><button onclick="answer(true)">لا</button><p id="result"></p><button onclick="showPage('home')">الرئيسية</button></div>
+
+<div id="contact" class="page"><h2>📩 تواصل معنا</h2><p>يسعدنا استقبال رسائلك واقتراحاتك.</p><input id="name" placeholder="اسمك"><textarea id="message" placeholder="اكتب رسالتك هنا"></textarea><button onclick="sendMessage()">إرسال</button><p id="sent"></p><button onclick="showPage('home')">الرئيسية</button></div>
+</div>
+
+<footer>🛡️ Digital Shield © 2026</footer>
+
+<script>
+function showPage(id){
+document.getElementById('home').style.display='none';
+document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+if(id==='home'){
+document.getElementById('home').style.display='block';
+}else{
+document.getElementById(id).style.display='block';
+}
+window.scrollTo(0,0);
+}
+function answer(correct){
+document.getElementById('result').textContent=correct?'✅ إجابة صحيحة! حافظ على سرية كلمة مرورك.':'❌ إجابة خاطئة! لا تشارك كلمة مرورك.';
+}
+function sendMessage(){
+let name=document.getElementById('name').value.trim();
+let message=document.getElementById('message').value.trim();
+if(!name||!message){
+document.getElementById('sent').textContent='من فضلك اكتب اسمك ورسالتك.';
+return;
+}
+document.getElementById('sent').textContent='✅ تم تسجيل رسالتك على الصفحة.';
+}
+</script>
+</body>
+</html>
