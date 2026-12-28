@@ -3,88 +3,245 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>درعك الرقمي | Digital Shield</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Shield | درعك الرقمي</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#090d20;color:white}
-header{background:#171d3c;padding:25px;text-align:center}
-header h1{color:#a98aff;font-size:30px}
-.container{max-width:900px;margin:auto;padding:20px}
-.hero{text-align:center;padding:30px 10px}
-.hero h2{color:#b59aff}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card,.page{background:#171d3c;border:1px solid #444b78;border-radius:16px;padding:20px}
-.card{text-align:center}
-.card h3{color:#b59aff}
-button{background:#8058df;color:white;border:0;padding:12px 20px;border-radius:10px;cursor:pointer;font-size:16px;margin-top:10px}
-.page{display:none;margin-top:20px}
+body{margin:0;background:#090d20;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#121a35;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:22px;color:#ad85ff;font-weight:bold}
+button{background:linear-gradient(120deg,#8957ff,#28aaff);border:0;color:white;padding:12px 17px;border-radius:10px;cursor:pointer;font-weight:bold;margin:4px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;padding:15px}
+main{max-width:1050px;margin:auto;padding:20px}
+.hero{text-align:center;padding:50px 15px;background:linear-gradient(135deg,#24205a,#123b60);border-radius:22px}
+.hero .shield{font-size:65px}
+h1{font-size:40px;color:#c0a4ff}
+h2{color:#b69aff}
+p{color:#c0c9df;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px}
+.card{background:#151e3a;border:1px solid #34416c;padding:22px;border-radius:16px;margin:12px 0}
+.icon{font-size:35px}
+.page{display:none}
 .page.active{display:block}
-input,textarea{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:0}
-footer{text-align:center;padding:25px;color:#aaa}
+input{padding:13px;width:100%;background:#0b142c;color:white;border:1px solid #52608a;border-radius:9px;margin:12px 0}
+.option{display:block;background:#263455;padding:13px;border-radius:9px;margin:8px 0;cursor:pointer}
+.result{background:#253455;padding:15px;border-radius:10px;margin-top:15px;line-height:1.8}
+.bar{height:12px;background:#303b5b;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#925cff,#28aaff);width:0}
+footer{text-align:center;padding:30px;color:#aab3d0}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🛡️ درعك الرقمي</h1>
-<p>DIGITAL SHIELD</p>
-<p>معًا نحو عالم رقمي أكثر أمانًا</p>
+<div class="logo">🛡️ DIGITAL SHIELD</div>
+<button onclick="toggleLang()" id="language">English</button>
 </header>
 
-<div class="container">
-<div id="home">
+<main>
+
+<section id="home" class="page active">
 <div class="hero">
-<h2>أمانك الرقمي يبدأ من هنا</h2>
-<p>اكتشف وتعلم كيف تحمي نفسك وبياناتك على الإنترنت.</p>
-</div>
-<div class="cards">
-<div class="card"><h3>🔐 الأمان الإلكتروني</h3><p>تعلم أساسيات حماية حساباتك.</p><button onclick="showPage('security')">ابدأ الآن</button></div>
-<div class="card"><h3>🎣 التصيد الإلكتروني</h3><p>تعرف على الرسائل والروابط المشبوهة.</p><button onclick="showPage('phishing')">اكتشف المزيد</button></div>
-<div class="card"><h3>🔑 كلمات المرور</h3><p>تعلم كيفية إنشاء كلمة مرور قوية.</p><button onclick="showPage('password')">تعلم الآن</button></div>
-<div class="card"><h3>📱 الخصوصية الرقمية</h3><p>احمِ بياناتك ومعلوماتك الشخصية.</p><button onclick="showPage('privacy')">اعرف أكثر</button></div>
-<div class="card"><h3>🧠 اختبر معلوماتك</h3><p>اختبر معرفتك بالأمان الرقمي.</p><button onclick="showPage('quiz')">ابدأ الاختبار</button></div>
-<div class="card"><h3>📩 تواصل معنا</h3><p>أرسل لنا اقتراحاتك وأسئلتك.</p><button onclick="showPage('contact')">تواصل</button></div>
-</div>
+<div class="shield">🛡️</div>
+<h1 id="heroTitle">درعك الرقمي</h1>
+<p id="heroText">حماية ووعي وأمان في العالم الرقمي.</p>
+<button onclick="show('academy')">ابدأ رحلتك الآن</button>
 </div>
 
-<div id="security" class="page"><h2>🔐 الأمان الإلكتروني</h2><p>هو حماية الأجهزة والحسابات والبيانات من الوصول غير المصرح به.</p><ul><li>لا تشارك بيانات الدخول.</li><li>حدّث تطبيقاتك باستمرار.</li><li>فعّل التحقق بخطوتين.</li><li>تجنب الشبكات غير الموثوقة.</li></ul><button onclick="showPage('home')">الرئيسية</button></div>
-
-<div id="phishing" class="page"><h2>🎣 التصيد الإلكتروني</h2><p>محاولة خداعك للحصول على معلوماتك الشخصية.</p><ul><li>تأكد من عنوان المرسل.</li><li>لا تضغط على الروابط الغريبة.</li><li>لا ترسل كلمات المرور لأي شخص.</li><li>تحقق من الموقع قبل تسجيل الدخول.</li></ul><button onclick="showPage('home')">الرئيسية</button></div>
-
-<div id="password" class="page"><h2>🔑 كلمات المرور</h2><p>استخدم كلمات مرور طويلة وفريدة لكل حساب.</p><ul><li>لا تستخدم تاريخ ميلادك.</li><li>لا تكرر كلمة المرور.</li><li>استخدم مدير كلمات مرور موثوقًا.</li><li>فعّل المصادقة الثنائية.</li></ul><button onclick="showPage('home')">الرئيسية</button></div>
-
-<div id="privacy" class="page"><h2>📱 الخصوصية الرقمية</h2><p>بياناتك الشخصية ملكك، احرص على حمايتها.</p><ul><li>راجع أذونات التطبيقات.</li><li>لا تنشر عنوانك أو بياناتك الخاصة.</li><li>اضبط إعدادات الخصوصية.</li><li>فكر قبل مشاركة أي معلومة.</li></ul><button onclick="showPage('home')">الرئيسية</button></div>
-
-<div id="quiz" class="page"><h2>🧠 اختبار الأمان الرقمي</h2><p>هل يجب مشاركة كلمة المرور مع صديق؟</p><button onclick="answer(false)">نعم</button><button onclick="answer(true)">لا</button><p id="result"></p><button onclick="showPage('home')">الرئيسية</button></div>
-
-<div id="contact" class="page"><h2>📩 تواصل معنا</h2><p>يسعدنا استقبال رسائلك واقتراحاتك.</p><input id="name" placeholder="اسمك"><textarea id="message" placeholder="اكتب رسالتك هنا"></textarea><button onclick="sendMessage()">إرسال</button><p id="sent"></p><button onclick="showPage('home')">الرئيسية</button></div>
+<h2>اكتشف أدوات الحماية</h2>
+<div class="grid">
+<div class="card"><div class="icon">🎯</div><h3>اختبار الوعي الرقمي</h3><p>اختبر معلوماتك واحصل على نتيجتك.</p><button onclick="show('quiz')">ابدأ الاختبار</button></div>
+<div class="card"><div class="icon">🔍</div><h3>مختبر كشف الاحتيال</h3><p>تعلم اكتشاف الرسائل المشبوهة.</p><button onclick="show('lab')">افتح المختبر</button></div>
+<div class="card"><div class="icon">🔐</div><h3>فاحص كلمات المرور</h3><p>تعرف على صفات كلمات المرور القوية.</p><button onclick="show('password')">افحص الآن</button></div>
+<div class="card"><div class="icon">🎓</div><h3>أكاديمية درعك الرقمي</h3><p>دروس مبسطة في الأمان الإلكتروني.</p><button onclick="show('academy')">تصفح الدروس</button></div>
 </div>
+</section>
 
-<footer>🛡️ Digital Shield © 2026</footer>
+<section id="quiz" class="page">
+<div class="card">
+<h2>🎯 اختبار الوعي الرقمي</h2>
+<div id="question"></div>
+<div id="answers"></div>
+<div id="feedback" class="result" style="display:none"></div>
+<button onclick="nextQuestion()" id="next">ابدأ الاختبار</button>
+<button onclick="restart()">إعادة الاختبار</button>
+</div>
+</section>
+
+<section id="lab" class="page">
+<div class="card">
+<h2>🔍 مختبر كشف الاحتيال</h2>
+<p>اقرأ الرسالة التدريبية وحدد هل تحتوي على علامات احتيال.</p>
+<div class="result" id="message"></div>
+<button onclick="answerScam(true)">مشبوهة 🚨</button>
+<button onclick="answerScam(false)">آمنة</button>
+<div id="scamFeedback" class="result"></div>
+<button onclick="newMessage()">رسالة جديدة</button>
+</div>
+</section>
+
+<section id="password" class="page">
+<div class="card">
+<h2>🔐 فاحص قوة كلمات المرور</h2>
+<p>استخدمي كلمة تجريبية فقط، ولا تدخلي كلمة مرورك الحقيقية.</p>
+<input id="passwordInput" type="password" placeholder="Sample password">
+<button onclick="checkPassword()">تحليل القوة</button>
+<div class="bar"><div class="fill" id="strength"></div></div>
+<div id="passwordFeedback" class="result"></div>
+</div>
+</section>
+
+<section id="academy" class="page">
+<h2>🎓 أكاديمية درعك الرقمي</h2>
+<div class="grid">
+<div class="card"><div class="icon">🔑</div><h3>كلمات المرور</h3><p>استخدم كلمات مرور طويلة وفريدة ولا تشاركها مع الآخرين.</p></div>
+<div class="card"><div class="icon">🎣</div><h3>التصيد الإلكتروني</h3><p>تحقق من مصدر الرسائل والروابط قبل فتحها.</p></div>
+<div class="card"><div class="icon">👤</div><h3>الخصوصية الرقمية</h3><p>احمِ معلوماتك الشخصية وفكر قبل نشر أي شيء.</p></div>
+<div class="card"><div class="icon">📱</div><h3>حماية الأجهزة</h3><p>حدّث برامجك واستخدم وسائل الحماية المتاحة.</p></div>
+</div>
+</section>
+
+<section id="progress" class="page">
+<div class="card">
+<h2>🏆 إنجازاتك</h2>
+<p id="scoreText">لم تكمل أي اختبار بعد.</p>
+<div class="bar"><div class="fill" id="progressBar"></div></div>
+</div>
+</section>
+
+<nav>
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('quiz')">الاختبارات</button>
+<button onclick="show('lab')">مختبر الاحتيال</button>
+<button onclick="show('password')">كلمات المرور</button>
+<button onclick="show('academy')">الأكاديمية</button>
+<button onclick="show('progress')">إنجازاتي</button>
+</nav>
+
+</main>
+
+<footer>
+🛡️ DIGITAL SHIELD
+<p>Awareness is your first line of defense.</p>
+</footer>
 
 <script>
-function showPage(id){
-document.getElementById('home').style.display='none';
-document.querySelectorAll('.page').forEach(p=>p.style.display='none');
-if(id==='home'){
-document.getElementById('home').style.display='block';
-}else{
-document.getElementById(id).style.display='block';
-}
+let lang="ar";
+let index=0;
+let score=0;
+let answered=false;
+let completed=0;
+
+const questions=[
+{q:"ماذا تفعل عند وصول رابط مجهول؟",a:["أفتحه فوراً","أتحقق من مصدره","أرسل بياناتي"],c:1,e:"تحقق دائماً من مصدر الرابط."},
+{q:"ما أفضل طريقة لحماية الحساب؟",a:["مشاركة كلمة المرور","كلمة مرور قوية والتحقق بخطوتين","كلمة مرور سهلة"],c:1,e:"استخدم كلمة مرور فريدة والتحقق بخطوتين."},
+{q:"ماذا تفعل عند طلب بياناتك من شخص مجهول؟",a:["أرسلها","أتجاهل الطلب","أنشرها"],c:1,e:"لا تشارك بياناتك الشخصية مع مجهولين."},
+{q:"لماذا نحدث التطبيقات؟",a:["لتحسين الأمان","لإضعاف الحماية","لا داعي للتحديث"],c:0,e:"التحديثات تساعد في إصلاح الثغرات الأمنية."},
+{q:"ما التصرف الصحيح مع رسالة جائزة مجهولة؟",a:["أرسل بياناتي","أتحقق من المصدر","أضغط على الرابط"],c:1,e:"الجوائز غير المتوقعة قد تكون وسيلة احتيال."}
+];
+
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
 window.scrollTo(0,0);
+if(id==="quiz"&&!answered&&index===0)renderQuestion();
 }
-function answer(correct){
-document.getElementById('result').textContent=correct?'✅ إجابة صحيحة! حافظ على سرية كلمة مرورك.':'❌ إجابة خاطئة! لا تشارك كلمة مرورك.';
+
+function renderQuestion(){
+answered=false;
+let q=questions[index];
+document.getElementById("question").textContent=(index+1)+". "+q.q;
+document.getElementById("answers").innerHTML=q.a.map((a,i)=>
+`<label class="option"><input type="radio" name="answer" value="${i}" style="width:auto"> ${a}</label>`
+).join("");
+document.getElementById("feedback").style.display="none";
+document.getElementById("next").textContent="تأكيد الإجابة";
 }
-function sendMessage(){
-let name=document.getElementById('name').value.trim();
-let message=document.getElementById('message').value.trim();
-if(!name||!message){
-document.getElementById('sent').textContent='من فضلك اكتب اسمك ورسالتك.';
+
+function nextQuestion(){
+if(answered){
+index++;
+if(index>=questions.length){renderResult();return;}
+renderQuestion();
 return;
 }
-document.getElementById('sent').textContent='✅ تم تسجيل رسالتك على الصفحة.';
+let selected=document.querySelector('input[name="answer"]:checked');
+if(!selected){alert("اختاري إجابة أولاً");return;}
+answered=true;
+let q=questions[index];
+let correct=Number(selected.value)===q.c;
+if(correct)score++;
+let f=document.getElementById("feedback");
+f.style.display="block";
+f.textContent=(correct?"✅ إجابة صحيحة! ":"❌ إجابة غير صحيحة. ")+q.e;
+document.getElementById("next").textContent=index===questions.length-1?"عرض النتيجة":"السؤال التالي";
 }
+
+function renderResult(){
+completed++;
+document.getElementById("question").textContent="🏆 انتهى الاختبار!";
+document.getElementById("answers").innerHTML="";
+document.getElementById("feedback").style.display="block";
+document.getElementById("feedback").textContent="نتيجتك: "+score+" من "+questions.length;
+document.getElementById("next").textContent="العودة للرئيسية";
+document.getElementById("next").onclick=()=>{
+document.getElementById("next").onclick=nextQuestion;
+show("home");
+};
+document.getElementById("scoreText").textContent="عدد الاختبارات المكتملة: "+completed+" | آخر نتيجة: "+score+"/"+questions.length;
+document.getElementById("progressBar").style.width=Math.min(100,completed*20)+"%";
+}
+
+function restart(){
+index=0;score=0;answered=false;
+document.getElementById("next").onclick=nextQuestion;
+renderQuestion();
+}
+
+const messages=[
+{text:"تهانينا! ربحت جائزة قيمة. أرسل بياناتك فوراً لاستلامها!",s:true,why:"طلب بياناتك مع جائزة غير متوقعة علامة تحذير."},
+{text:"رسالة من شخص مجهول تطلب منك رمز التحقق الخاص بك.",s:true,why:"لا تشارك رموز التحقق مع أي شخص."},
+{text:"تذكير عام: راجع إعدادات الخصوصية في حسابك.",s:false,why:"هذا المثال لا يطلب معلومات شخصية أو بيانات حساسة."}
+];
+let mi=0;
+
+function answerScam(choice){
+let m=messages[mi];
+let r=document.getElementById("scamFeedback");
+r.textContent=(choice===m.s?"✅ أحسنت! ":"❌ حاولي مرة أخرى. ")+m.why;
+}
+function newMessage(){
+mi=(mi+1)%messages.length;
+document.getElementById("message").textContent=messages[mi].text;
+document.getElementById("scamFeedback").textContent="";
+}
+
+function checkPassword(){
+let p=document.getElementById("passwordInput").value;
+if(!p){alert("اكتبي كلمة تجريبية أولاً");return;}
+let points=0;
+if(p.length>=12)points++;
+if(/[A-Z]/.test(p))points++;
+if(/[a-z]/.test(p))points++;
+if(/[0-9]/.test(p))points++;
+if(/[^A-Za-z0-9]/.test(p))points++;
+let width=points*20;
+document.getElementById("strength").style.width=width+"%";
+document.getElementById("passwordFeedback").textContent=
+points<=2?"تحتاج إلى تحسين: اجعليها أطول وأكثر تنوعاً.":
+points<=4?"جيدة، ويمكن تحسينها أكثر.":
+"قوية من حيث التنوع والطول. استخدمي كلمة فريدة لكل حساب.";
+}
+
+function toggleLang(){
+lang=lang==="ar"?"en":"ar";
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.getElementById("language").textContent=lang==="ar"?"English":"العربية";
+document.getElementById("heroTitle").textContent=lang==="ar"?"درعك الرقمي":"Your Digital Shield";
+document.getElementById("heroText").textContent=lang==="ar"?"حماية ووعي وأمان في العالم الرقمي.":"Protection, awareness and safety in the digital world.";
+}
+newMessage();
 </script>
 </body>
 </html>
