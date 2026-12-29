@@ -190,4 +190,117 @@ $("suggestions").querySelectorAll("button").forEach(b=>b.onclick=()=>sendMessage
 $("searchBox").oninput=e=>renderDictionary(e.target.value.trim());$("printCertificate").onclick=()=>window.print();
 onAuthStateChanged(auth,async u=>{user=u;if(u){$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("userLabel").textContent=u.email;try{await loadData();renderHome();showPage("homePage")}catch(e){toast("تعذر تحميل بيانات الحساب. راجع إعدادات Firestore.");console.error(e)}}else{$("authView").classList.remove("hidden");$("appView").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("userLabel").textContent=""}});
 </script>
+
+<script>
+// ======================================
+// DIGITAL SHIELD - AUTO SAVE SYSTEM
+// ======================================
+
+(function () {
+  const STORAGE_KEY = "digitalShieldProgress";
+
+  function saveProgress() {
+    const answers = {};
+
+    document.querySelectorAll(
+      'input, textarea, select'
+    ).forEach((element, index) => {
+
+      if (!element.name && !element.id) {
+        element.dataset.saveId =
+          element.dataset.saveId || "field_" + index;
+      }
+
+      const key = element.id ||
+        element.name ||
+        element.dataset.saveId;
+
+      if (element.type === "password") return;
+
+      if (element.type === "radio") {
+        if (element.checked) {
+          answers[key] = element.value;
+        }
+      } else if (element.type === "checkbox") {
+        answers[key] = element.checked;
+      } else {
+        answers[key] = element.value;
+      }
+    });
+
+    const progress = {
+      answers: answers,
+      savedAt: new Date().toISOString()
+    };
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(progress)
+    );
+  }
+
+  function restoreProgress() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) return;
+
+    try {
+      const progress = JSON.parse(saved);
+
+      document.querySelectorAll(
+        'input, textarea, select'
+      ).forEach((element, index) => {
+
+        if (element.type === "password") return;
+
+        const key = element.id ||
+          element.name ||
+          element.dataset.saveId ||
+          "field_" + index;
+
+        if (!(key in progress.answers)) return;
+
+        if (element.type === "radio") {
+          element.checked =
+            element.value === progress.answers[key];
+        } else if (element.type === "checkbox") {
+          element.checked = progress.answers[key];
+        } else {
+          element.value = progress.answers[key];
+        }
+
+        element.dispatchEvent(
+          new Event("input", { bubbles: true })
+        );
+
+        element.dispatchEvent(
+          new Event("change", { bubbles: true })
+        );
+      });
+
+    } catch (error) {
+      console.error("Restore error:", error);
+    }
+  }
+
+  // حفظ تلقائي عند تغيير الإجابات
+  document.addEventListener("input", saveProgress);
+  document.addEventListener("change", saveProgress);
+
+  // حفظ عند مغادرة الصفحة
+  window.addEventListener("beforeunload", saveProgress);
+
+  // استرجاع الإجابات عند فتح الموقع
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      restoreProgress
+    );
+  } else {
+    restoreProgress();
+  }
+
+  console.log("Digital Shield Auto Save Activated!");
+})();
+</script>
 </body></html>
