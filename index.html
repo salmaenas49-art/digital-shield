@@ -148,8 +148,50 @@ function key(si,ti){return `${si}-${ti}`}
 function totalTopics(){return sections.reduce((n,s)=>n+s[3].length,0)}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
 const userRef=()=>doc(db,"users",user.uid);
-async function saveProgress(){await updateDoc(userRef(),{completed:progress.completed,passed:progress.passed,quizResults:progress.quizResults,updatedAt:serverTimestamp()})}
-async function loadData(){const snap=await getDoc(userRef());profile=snap.exists()?snap.data():{};progress={completed:Array.isArray(profile.completed)?profile.completed:[],passed:Array.isArray(profile.passed)?profile.passed:[],quizResults:profile.quizResults||{}};if(!snap.exists())await setDoc(userRef(),{displayName:user.displayName||user.email.split("@")[0],ageGroup:"",completed:[],passed:[],quizResults:{},createdAt:serverTimestamp()},{merge:true});}
+
+async function saveProgress() {
+  if (!user) return;
+
+  await setDoc(userRef(), {
+    completed: progress.completed,
+    passed: progress.passed,
+    quizResults: progress.quizResults,
+    quizDrafts: progress.quizDrafts || {},
+    updatedAt: serverTimestamp()
+  }, { merge: true });
+}
+
+async function loadData() {
+  const snap = await getDoc(userRef());
+
+  profile = snap.exists() ? snap.data() : {};
+
+  progress = {
+    completed: Array.isArray(profile.completed)
+      ? profile.completed : [],
+
+    passed: Array.isArray(profile.passed)
+      ? profile.passed : [],
+
+    quizResults: profile.quizResults || {},
+
+    quizDrafts: profile.quizDrafts || {}
+  };
+
+  if (!snap.exists()) {
+    await setDoc(userRef(), {
+      displayName: user.displayName ||
+        user.email.split("@")[0],
+      ageGroup: "",
+      completed: [],
+      passed: [],
+      quizResults: {},
+      quizDrafts: {},
+      createdAt: serverTimestamp()
+    }, { merge: true });
+  }
+}
+
 function renderHome(){const done=progress.completed.length,pct=Math.round(done/totalTopics()*100);$("doneCount").textContent=done;$("percent").textContent=pct+"%";$("passedCount").textContent=progress.passed.length+"/20";$("progressBar").style.width=pct+"%";$("welcome").textContent="مرحباً، "+(profile?.displayName||user.displayName||"بك")+" 👋";renderSections();updateCertificate();}
 function unlocked(i){return i===0||progress.passed.includes(String(i-1))}
 function renderSections(){$("sectionsGrid").innerHTML="";sections.forEach((s,i)=>{let completed=s[3].filter((t,j)=>progress.completed.includes(key(i,j))).length,passed=progress.passed.includes(String(i)),locked=!unlocked(i);let b=document.createElement("button");b.className="section-card";b.disabled=locked;b.innerHTML=`<div style="font-size:27px">${s[0]} ${locked?"🔒":""}</div><h3>${i+1}. ${s[1]}</h3><small>${s[2]}</small><p>${completed}/3 دروس مكتملة · ${passed?"✅ اجتاز الاختبار":locked?"مغلق":"متاح"}</p>`;b.onclick=()=>openSection(i);$("sectionsGrid").appendChild(b);});}
