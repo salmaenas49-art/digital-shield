@@ -23,4 +23,22 @@ input,select{width:100%;padding:13px;margin:7px 0 14px;border-radius:9px;border:
 label{color:#cbd7ef;font-size:14px}.muted{color:var(--muted)}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
 .hidden{display:none!important}
+.lesson-visual{display:grid;place-items:center;height:150px;margin:12px 0 18px;border:1px solid #34466e;border-radius:14px;background:radial-gradient(circle at 50% 40%,#344a83,#111a35 70%);font-size:64px}
+.tip{background:#1c3150;border-right:4px solid #58c5ff;padding:13px;border-radius:8px;margin-top:15px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#172344;border:1px solid var(--line);padding:15px;border-radius:12px}.stat b{font-size:23px;color:var(--blue);display:block}
+.progress{height:13px;background:#263453;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#7d68df,#48b8df);width:0}
+.choice{display:block;width:100%;text-align:right;margin:8px 0;padding:13px;border-radius:9px;border:1px solid #43577e;background:#172344;color:#fff;cursor:pointer}
+.choice.correct{border-color:var(--green)}.choice.wrong{border-color:var(--red)}
+.badge{display:inline-block;background:#25365c;color:#d7d0ff;border-radius:20px;padding:5px 10px;font-size:12px}
+footer{text-align:center;color:#8192b7;padding:25px;font-size:13px}
+#toast{position:fixed;bottom:16px;left:16px;right:16px;max-width:600px;margin:auto;background:#24365c;border:1px solid #7186b8;padding:13px;border-radius:10px;display:none;z-index:9}
+.certificate{background:#fff;color:#172344;border:12px double #6555bd;padding:30px;text-align:center;border-radius:8px}
+.certificate h2{color:#43368f}.certificate p{color:#26365c}.certname{font-size:30px;color:#43368f;font-weight:bold;margin:25px}
+@media print{body{background:#fff}.no-print,header,footer{display:none!important}#certificateView{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="logo">🛡️</div><h1>درعك الرقمي</h1><p>DIGITAL SHIELD</p><p>معًا نحو عالم رقمي أكثر أمانًا ووعيًا</p></header>
+<main class="container">
 
