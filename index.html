@@ -105,5 +105,39 @@ footer{text-align:center;color:#8192b7;padding:25px;font-size:13px}
 <input id="searchBox" placeholder="ابحث عن قسم أو موضوع أو مصطلح...">
 <div id="searchResults"></div><h3>قاموس المصطلحات</h3><div id="dictionary"></div>
 </section>
+<section id="certificatePage" class="hidden">
+<button class="btn" data-home>← الرئيسية</button><h2>شهادات المستويات</h2>
+<p>تظهر شهادة كل مستوى بعد اجتياز اختباره.</p>
+<div id="levelCertificates" class="grid"></div>
+<h2>الشهادة النهائية</h2><p id="certificateMessage"></p>
+<div id="certificateView" class="hidden">
+<div class="certificate"><div style="font-size:38px">🛡️</div><h2>شهادة إنجاز</h2>
+<p>DIGITAL SHIELD | درعك الرقمي</p><p>تشهد منصة درعك الرقمي بأن</p>
+<div class="certname" id="certName"></div>
+<p>قد أتم متطلبات التعلم واجتاز الاختبارات بنجاح.</p><p id="certDate"></p></div>
+<button class="btn primary no-print" id="printCertificate">طباعة / حفظ PDF</button>
+</div>
+</section>
+<section id="adminPage" class="hidden">
+<button class="btn" data-home>← الرئيسية</button><h2>لوحة الإدارة</h2>
+<div id="adminContent">جارٍ التحقق من صلاحيات الحساب...</div>
+</section>
+</section>
+</main>
+<footer>© 2026 Digital Shield | درعك الرقمي</footer><div id="toast"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,collection,getDocs,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBeRgHjdcuTVD9hCLQaP92ktMl644AnXSg",authDomain:"digital-shield-a5da9.firebaseapp.com",projectId:"digital-shield-a5da9",storageBucket:"digital-shield-a5da9.firebasestorage.app",messagingSenderId:"684554438182",appId:"1:684554438182:web:5e565eeccd37b111e808e7"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const raw=[
+["🔐","أساسيات الأمان الرقمي","المبادئ الأساسية لحماية نفسك على الإنترنت.",[["ما هو الأمان الرقمي؟","الأمان الرقمي هو حماية أجهزتنا وحساباتنا ومعلوماتنا أثناء استخدام الإنترنت.","لا تشارك بياناتك مع مصادر غير موثوقة."],["كلمات المرور القوية","اجعل كلمة المرور طويلة وفريدة ولا تستخدمها في كل حساب.","لا تشارك كلمة المرور مع أي شخص."],["المصادقة الثنائية","خطوة تحقق إضافية عند تسجيل الدخول مثل رمز أو تطبيق مصادقة.","فعّل المصادقة الثنائية في حساباتك المهمة."]]],
+["🕵️","الخصوصية الرقمية","كيف تحافظ على خصوصية بياناتك.",[["ما هي الخصوصية الرقمية؟","قدرتك على التحكم في معلوماتك الشخصية على الإنترنت.","راجع إعدادات الخصوصية باستمرار."],["البيانات الشخصية","تشمل اسمك وعنوانك ورقم هاتفك وصورك.","لا تنشر بياناتك في الأماكن العامة."],["إعدادات الخصوصية","التحكم في من يرى منشوراتك ومعلومات حسابك.","اجعل حسابك خاصًا عند الحاجة."]]],
+["🎣","الاحتيال الإلكتروني","أساليب الخداع الإلكتروني وكيف تتجنبها.",[["ما هو الاحتيال الإلكتروني؟","خداع الأشخاص للحصول على أموالهم أو معلوماتهم.","لا تثق في الجوائز غير المتوقعة."],["الرسائل المزيفة","رسائل تنتحل اسم بنك أو شركة وتطلب بياناتك.","تحقق من المرسل ولا تفتح الروابط المشبوهة."],["التسوق الإلكتروني الآمن","تحقق من سمعة المتجر قبل الشراء.","استعن بشخص بالغ موثوق قبل الشراء."]]],
+["🧱","التهديدات والهجمات الإلكترونية","المخاطر الرقمية وطرق الوقاية.",[["البرمجيات الضارة","برامج تضر الجهاز أو تسرق المعلومات.","حدّث جهازك واستخدم حماية موثوقة."],["التصيد الإلكتروني","صفحات تشبه المواقع الحقيقية لسرقة بياناتك.","اكتب عنوان الموقع بنفسك."],["التحديثات الأمنية","تصلح ثغرات وتحسن حماية الأجهزة.","فعّل التحديث التلقائي."]]],
+["🤖","الذكاء الاصطناعي","استخدامه المسؤول.",[["ما هو الذكاء الاصطناعي؟","تقنيات تحلل المعلومات وتتعرف على الأنماط.","تحقق من النتائج دائمًا."],["المعلومات المضللة","قد ينتج معلومات أو صورًا غير حقيقية.","تحقق من مصادر موثوقة."],["الاستخدام المسؤول","احترام الخصوصية وعدم الخداع.","لا ترفع بياناتك الخاصة لأدوات غير موثوقة."]]],
+["📱","أمان مواقع التواصل الاجتماعي","استخدم المنصات بأمان.",[["حماية الحساب","كلمة مرور قوية ووسيلة استرداد آمنة.","لا تشارك رموز الدخول."],["طلبات الصداقة","قد تكون من حسابات مجهولة أو منتحلة.","تحقق قبل قبول الطلب."],["النشر المسؤول","ما تنشره قد يُحفظ حتى بعد حذفه.","فكر قبل النشر."]]],
+
 
 
