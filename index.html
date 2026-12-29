@@ -41,4 +41,69 @@ footer{text-align:center;color:#8192b7;padding:25px;font-size:13px}
 <body>
 <header><div class="logo">🛡️</div><h1>درعك الرقمي</h1><p>DIGITAL SHIELD</p><p>معًا نحو عالم رقمي أكثر أمانًا ووعيًا</p></header>
 <main class="container">
+<section id="authView" class="panel">
+<h2>مرحبًا بك في درعك الرقمي</h2>
+<p>سجّل حسابك أو ادخل إلى حسابك لمتابعة تعلمك وحفظ تقدمك.</p>
+<div class="row">
+<div><label>الاسم الذي سيظهر على الشهادة</label><input id="displayName" maxlength="70" placeholder="اكتب اسمك"></div>
+<div><label>الفئة العمرية</label><select id="ageGroup"><option value="">اختر الفئة العمرية</option><option>أقل من 13 سنة</option><option>13–15 سنة</option><option>16–18 سنة</option><option>19–25 سنة</option><option>أكثر من 25 سنة</option></select></div>
+</div>
+<label>البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com">
+<label>كلمة المرور</label><input id="password" type="password" placeholder="6 أحرف على الأقل">
+<p class="muted">لا تشاركي كلمة المرور مع أي شخص.</p>
+<button class="btn primary" id="signupBtn">إنشاء حساب</button>
+<button class="btn" id="loginBtn">تسجيل الدخول</button>
+<p id="authStatus" class="muted"></p>
+</section>
+<section id="appView" class="hidden">
+<div class="welcome">
+<div class="row">
+<div><h2 id="hello">أهلًا بك</h2><p>منصتك التعليمية للتعرف على الأمان الرقمي وحماية نفسك ومعلوماتك.</p></div>
+<div style="text-align:left"><span class="badge" id="userBadge">مستخدم</span><br><button class="btn" id="logoutBtn">تسجيل الخروج</button></div>
+</div>
+<div class="statgrid">
+<div class="stat"><b id="doneCount">0</b>موضوع مكتمل</div>
+<div class="stat"><b id="percent">0%</b>نسبة الإنجاز</div>
+<div class="stat"><b id="quizCount">0</b>اختبار ناجح</div>
+</div>
+<div class="progress"><div id="progressBar"></div></div>
+<p class="muted" id="remainingText"></p>
+</div>
+<div class="grid" style="margin-bottom:18px">
+<button class="action" data-page="progressPage">📊 متابعة التقدم</button>
+<button class="action" data-page="assistantPage">🤖 المساعد الرقمي</button>
+<button class="action" data-page="dictionaryPage">🔎 البحث والقاموس</button>
+<button class="action" data-page="certificatePage">🎓 شهادة الإنجاز</button>
+<button class="action" data-page="adminPage">🔒 لوحة الإدارة</button>
+</div>
+<section id="homePage"><h2>الأقسام التعليمية</h2><div class="grid" id="sectionsGrid"></div></section>
+<section id="sectionPage" class="hidden">
+<button class="btn" data-home>← رجوع للأقسام</button>
+<h2 id="sectionTitle"></h2><p id="sectionDescription"></p><div id="topicsList"></div>
+<button class="btn primary" id="startQuizBtn">ابدأ اختبار هذا القسم (10 أسئلة)</button>
+</section>
+<section id="articlePage" class="hidden">
+<button class="btn" id="articleBack">← رجوع للموضوعات</button>
+<div class="article"><h2 id="articleTitle"></h2><div id="articleContent"></div>
+<button class="btn primary" id="markDoneBtn">تمت قراءة الموضوع ✓</button></div>
+</section>
+<section id="quizPage" class="hidden">
+<button class="btn" data-home>← الرئيسية</button><h2 id="quizTitle">اختبار القسم</h2><div id="quizBody"></div>
+</section>
+<section id="progressPage" class="hidden">
+<button class="btn" data-home>← الرئيسية</button><h2>متابعة التقدم</h2><div id="progressDetails"></div>
+</section>
+<section id="assistantPage" class="hidden">
+<button class="btn" data-home>← الرئيسية</button><h2>🤖 المساعد الرقمي</h2>
+<p>لا ترسل إليه كلمات مرور أو بيانات شخصية.</p>
+<div id="chatLog" class="article" style="min-height:180px"><p><b>المساعد:</b> أهلًا بك! اسألني عن كلمات المرور أو الخصوصية أو التصيد أو التنمر الإلكتروني.</p></div>
+<div class="row"><input id="chatInput" placeholder="اكتب سؤالك هنا"><button class="btn primary" id="sendChat">إرسال</button></div>
+<div id="suggestions"><button class="btn">كيف أحمي حسابي؟</button><button class="btn">ما هو التصيد الإلكتروني؟</button><button class="btn">ماذا أفعل عند التنمر؟</button></div>
+</section>
+<section id="dictionaryPage" class="hidden">
+<button class="btn" data-home>← الرئيسية</button><h2>البحث والقاموس الرقمي</h2>
+<input id="searchBox" placeholder="ابحث عن قسم أو موضوع أو مصطلح...">
+<div id="searchResults"></div><h3>قاموس المصطلحات</h3><div id="dictionary"></div>
+</section>
+
 
