@@ -162,8 +162,10 @@ const showToast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";s
 const userRef=()=>doc(db,"users",user.uid);
 const totalTopics=()=>sections.reduce((n,s)=>n+s.topics.length,0);
 const topicKey=(a,b)=>a+"-"+b;
-const escapeHtml=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function showAuth(){$("authPage").classList.remove("hide");$("appPage").classList.add("hide")}
+const escapeHtml=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+[c]));
+function showAuth(){$('authView').classList.remove('hidden');$('appView').classList.add('hidden')}
+("appPage").classList.add("hide")}
 function showApp(){$("authPage").classList.add("hide");$("appPage").classList.remove("hide");$("welcome").textContent="مرحبًا، "+(profile?.name||"");$("roleText").textContent=profile?.role==="admin"?"طالب":"مدير";$("adminPanel").classList.toggle("hide",profile?.role!=="admin");renderSections();updateProgress();if(profile?.role==="admin")loadUsers()}
 async function saveProgress(){if(!user)return;try{await setDoc(userRef(),{progress,updatedAt:serverTimestamp()},{merge:true})}catch(e){console.error(e);showToast("تعذر حفظ التقدم")}}
 $("loginTab").onclick=()=>{$("loginForm").classList.remove("hide");$("registerForm").classList.add("hide")};
