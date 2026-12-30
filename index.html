@@ -108,7 +108,38 @@ $("markDoneBtn").onclick=async()=>{let k=topicKey(currentSection,currentTopic);i
 function makeQuiz(){let s=sections[currentSection],qs=[];s.topics.forEach(t=>qs.push({q:"ما النصيحة الصحيحة المتعلقة بموضوع «"+t[0]+"»؟",correct:t[2],wrong:["مشاركة المعلومات الشخصية علنًا","الضغط على الروابط دون التحقق","تجاهل إعدادات الأمان"]}));while(qs.length<10){let t=s.topics[qs.length%s.topics.length];qs.push({q:"أي عبارة تعبّر بشكل أفضل عن «"+t[0]+"»؟",correct:t[1],wrong:["لا حاجة إلى حماية الحسابات","من الأفضل مشاركة رموز الدخول","كل ما يظهر على الإنترنت صحيح"]})}return qs.slice(0,10).map(q=>{let options=[q.correct,...q.wrong].sort(()=>Math.random()-.5);return {q:q.q,options,answer:options.indexOf(q.correct)}})}
 function startQuiz(){quizQuestions=makeQuiz();quizIndex=0;quizAnswers=Array(quizQuestions.length).fill(null);showPage("quizPage");renderQuiz()}
 function renderQuiz(){let q=quizQuestions[quizIndex];$("quizTitle").textContent="اختبار: "+sections[currentSection].name;$("quizBody").innerHTML=`<p><b>السؤال ${quizIndex+1} من ${quizQuestions.length}</b></p><div class="progress"><div style="width:${(quizIndex+1)*10}%"></div></div><h3>${escapeHtml(q.q)}</h3>`+q.options.map((o,i)=>`<button class="choice ${quizAnswers[quizIndex]===i?"selected":""}" data-choice="${i}">${escapeHtml(o)}</button>`).join("")+`<div class="row"><button class="btn" id="prevQ" ${quizIndex===0?"disabled":""}>السابق</button><button class="btn primary" id="nextQ">${quizIndex===9?"إنهاء الاختبار":"التالي"}</button></div>`;document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{quizAnswers[quizIndex]=Number(b.dataset.choice);renderQuiz()});$("prevQ").onclick=()=>{quizIndex--;renderQuiz()};$("nextQ").onclick=()=>{if(quizAnswers[quizIndex]===null)return toast("اختاري إجابة أولًا");if(quizIndex<9){quizIndex++;renderQuiz()}else finishQuiz()}}
-async function finishQuiz(){let score=quizQuestions.reduce((n,q,i)=>n+(quizAnswers[i]===q.answer?1:0),0),pct=Math.round(score/10*100);progress.quizResults[currentSection]={score,total:10,pct,date:new Date().toISOString()};if(pct>=60&&!progress.passed.includes(currentSection))progress.passed.push(currentSection);await saveProgress();updateProgress();$("quizBody").innerHTML=`<div class="panel"><h3>نتيجتك: ${score} / 10 (${pct}%)</h3><p>${pct>=60?"🎉 مبروك! اجتزت اختبار القسم."حاول مرة أخرى بعد مراجعة الدروس. تحتاج إلى 60% للنجاح."</p><button class="btn primary" id="retryQuiz">إعادة الاختبار</button><button class="btn" id="backSection">العودة للقسم</button></div>`;$("retryQuiz").onclick=startQuiz;$("backSection").onclick=()=>openSection(currentSection)}
+async function finishQuiz(){
+  let score=quizQuestions.reduce((n,q,i)=>n+(quizAnswers[i]===q.answer?1:0),0),
+      pct=Math.round(score/10*100);
+
+  progress.quizResults[currentSection]={
+    score,
+    total:10,
+    pct,
+    date:new Date().toISOString()
+  };
+
+  if(pct>=60&&!progress.passed.includes(currentSection)){
+    progress.passed.push(currentSection);
+  }
+
+  await saveProgress();
+  updateProgress();
+
+  $("quizBody").innerHTML=`
+    <div class="panel">
+      <h3>نتيجتك: ${score} / 10 (${pct}%)</h3>
+      <p>${pct>=60
+        ?"🎉 مبروك! اجتزت اختبار القسم."
+        :"حاول مرة أخرى بعد مراجعة الدروس. تحتاج إلى 60% للنجاح."
+      }</p>
+      <button class="btn primary" id="retryQuiz">إعادة الاختبار</button>
+      <button class="btn" id="backSection">العودة للقسم</button>
+    </div>`;
+
+  $("retryQuiz").onclick=startQuiz;
+  $("backSection").onclick=()=>openSection(currentSection);
+}
 function renderProgress(){let html=`<div class="statgrid"><div class="stat"><b>${progress.completed.length}</b>موضوع مكتمل</div><div class="stat"><b>${progress.passed.length}</b>اختبار ناجح</div></div>`;html+=sections.map((s,i)=>{let n=s.topics.filter((_,j)=>progress.completed.includes(topicKey(i,j))).length,r=progress.quizResults[i];return `<div class="panel"><h3>${s.icon} ${s.name}</h3><p>الدروس المكتملة: ${n} من ${s.topics.length}</p><p>نتيجة الاختبار: ${r?r.pct+"%":"لم يتم الاختبار بعد"}</p></div>`}).join("");$("progressDetails").innerHTML=html}
 function renderCertificates(){let name=escapeHtml(profile?.name||"المتعلم");$("levelCertificates").innerHTML=sections.map((s,i)=>{let passed=progress.passed.includes(i);return `<div class="panel"><h3>${s.icon} ${s.name}</h3><p>${passed?"✅ اجتزت الاختبار":"🔒 لم يتم اجتياز الاختبار بعد"}</p>${passed?`<button class="btn primary" data-cert="${i}">عرض شهادة المستوى</button>`:""}</div>`}).join("");document.querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>printLevel(Number(b.dataset.cert)));let all=progress.passed.length===sections.length&&progress.completed.length===totalTopics();$("certificateMessage").textContent=all?"مبروك! أصبحت الشهادة النهائية متاحة.":"أكملي جميع الموضوعات واجتازي اختبارات الأقسام العشرين لفتح الشهادة النهائية."; $("certificateView").classList.toggle("hidden",!all);if(all){$("certName").textContent=profile?.name||"المتعلم";$("certDate").textContent="تاريخ الإصدار: "+new Date().toLocaleDateString("ar-EG")}}
 function printLevel(i){let s=sections[i],w=window.open("","_blank");if(!w)return toast("اسمحي بفتح نافذة الطباعة من المتصفح");w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>شهادة مستوى</title><style>body{font-family:Arial;text-align:center;padding:50px;color:#172344}.c{border:12px double #6555bd;padding:45px}h1{color:#43368f}.name{font-size:30px;color:#43368f;font-weight:bold;margin:35px}</style><div class="c"><h1>🛡️ شهادة اجتياز مستوى</h1><h2>درعك الرقمي | DIGITAL SHIELD</h2><p>تشهد المنصة بأن</p><div class="name">${escapeHtml(profile?.name||"المتعلم")}</div><p>قد اجتاز اختبار مستوى ${escapeHtml(s.name)} بنجاح.</p><p>${new Date().toLocaleDateString("ar-EG")}</p></div><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()}
