@@ -166,7 +166,7 @@ const escapeHtml=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">"
 [c]));
 function showAuth(){$('authView').classList.remove('hidden');$('appView').classList.add('hidden')}
 function showApp(){$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("hello").textContent="أهلًا، "+(profile?.name||"");$("userBadge").textContent=profile?.role==="admin"?"أدمن":"مستخدم";renderSections();updateProgress()}
-function showApp(){$("authPage").classList.add("hide");$("appPage").classList.remove("hide");$("welcome").textContent="مرحبًا، "+(profile?.name||"");$("roleText").textContent=profile?.role==="admin"?"طالب":"مدير";$("adminPanel").classList.toggle("hide",profile?.role!=="admin");renderSections();updateProgress();if(profile?.role==="admin")loadUsers()}
+function showApp(){$("authPage")
 async function saveProgress(){if(!user)return;try{await setDoc(userRef(),{progress,updatedAt:serverTimestamp()},{merge:true})}catch(e){console.error(e);showToast("تعذر حفظ التقدم")}}
 $("loginTab").onclick=()=>{$("loginForm").classList.remove("hide");$("registerForm").classList.add("hide")};
 $("registerTab").onclick=()=>{$("loginForm").classList.add("hide");$("registerForm").classList.remove("hide")};
