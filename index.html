@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d20">
 <title>درعك الرقمي | Digital Shield</title>
 <style>
@@ -10,122 +10,56 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Tahoma,sans-serif}
 header{padding:22px 15px;text-align:center;background:linear-gradient(135deg,#17164c,#102d55);border-bottom:1px solid #394477}
 .logo{font-size:34px}header h1{margin:5px;color:var(--purple);font-size:27px}header p{color:#c5d0e8;margin:7px}
-.container{max-width:1100px;margin:auto;padding:18px}
-.panel,.welcome,.article{background:var(--panel);border:1px solid #283b68;border-radius:16px;padding:20px;margin-bottom:17px}
+.container{max-width:1100px;margin:auto;padding:18px}.panel,.welcome,.article{background:var(--panel);border:1px solid #283b68;border-radius:16px;padding:20px;margin-bottom:17px}
 h2{color:var(--purple)}h3{color:var(--blue)}p{line-height:1.8;color:#e0e8f8}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card,.topic,.action,.btn{font:inherit;color:white;cursor:pointer;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#172344,#10172e);padding:17px;text-align:right}
-.card{min-height:140px;width:100%}.card:hover,.topic:hover,.action:hover{border-color:var(--purple)}
-.card .emoji{font-size:28px;display:block;margin-bottom:8px}.card h3{margin:0 0 7px}.card p{font-size:13px;color:var(--muted);margin:0}
+.card,.topic,.action,.btn{font:inherit;color:white;cursor:pointer;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#172344,#10172e);padding:15px;text-align:right}
+.card{min-height:145px;width:100%}.card:hover,.topic:hover,.action:hover,.btn:hover{border-color:var(--purple)}
+.card .emoji{font-size:28px;display:block;margin-bottom:8px}.card h3{margin:0 0 7px}.card p{font-size:13px;color:var(--muted);margin:5px 0}
 .topic{display:block;width:100%;margin:10px 0;font-size:16px}.topic span{float:left;color:var(--blue)}
-.btn{background:#26365c;padding:11px 17px;margin:5px 4px 5px 0}.btn.primary{background:linear-gradient(135deg,#6555bd,#245b91);border:0}.btn:disabled{opacity:.5}
+.btn{background:#26365c;padding:11px 17px;margin:5px 4px 5px 0}.btn.primary{background:linear-gradient(135deg,#6555bd,#245b91);border:0}.btn:disabled{opacity:.5;cursor:not-allowed}
 input,select{width:100%;padding:13px;margin:7px 0 14px;border-radius:9px;border:1px solid #52658d;background:#0b1430;color:white;font:inherit}
-label{color:#cbd7ef;font-size:14px}.muted{color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
-.hidden{display:none!important}
-.hide{display:none!important}
-.lesson-visual{display:grid;place-items:center;height:150px;margin:12px 0 18px;border:1px solid #34466e;border-radius:14px;background:radial-gradient(circle at 50% 40%,#344a83,#111a35 70%);font-size:64px}
+label{color:#cbd7ef;font-size:14px}.muted{color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+.hidden{display:none!important}.lesson-visual{display:grid;place-items:center;height:130px;margin:12px 0;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle,#344a83,#111a35 70%);font-size:58px}
 .tip{background:#1c3150;border-right:4px solid #58c5ff;padding:13px;border-radius:8px;margin-top:15px}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:#172344;border:1px solid var(--line);padding:15px;border-radius:12px}.stat b{font-size:23px;color:var(--blue);display:block}
-.progress{height:13px;background:#263453;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#7d68df,#48b8df);width:0}
-.choice{display:block;width:100%;text-align:right;margin:8px 0;padding:13px;border-radius:9px;border:1px solid #43577e;background:#172344;color:#fff;cursor:pointer}
-.choice.correct{border-color:var(--green)}.choice.wrong{border-color:var(--red)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat{background:#172344;border:1px solid var(--line);padding:15px;border-radius:12px}.stat b{font-size:23px;color:var(--blue);display:block}
+.progress{height:13px;background:#263453;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#7d68df,#48b8df);width:0;transition:width .3s}
+.choice{display:block;width:100%;text-align:right;margin:8px 0;padding:13px;border-radius:9px;border:1px solid #43577e;background:#172344;color:#fff;cursor:pointer}.choice.selected{border-color:var(--purple);background:#26365c}
 .badge{display:inline-block;background:#25365c;color:#d7d0ff;border-radius:20px;padding:5px 10px;font-size:12px}
-footer{text-align:center;color:#8192b7;padding:25px;font-size:13px}
-#toast{position:fixed;bottom:16px;left:16px;right:16px;max-width:600px;margin:auto;background:#24365c;border:1px solid #7186b8;padding:13px;border-radius:10px;display:none;z-index:9}
-.certificate{background:#fff;color:#172344;border:12px double #6555bd;padding:30px;text-align:center;border-radius:8px}
-.certificate h2{color:#43368f}.certificate p{color:#26365c}.certname{font-size:30px;color:#43368f;font-weight:bold;margin:25px}
-@media print{body{background:#fff}.no-print,header,footer{display:none!important}#certificateView{display:block!important}}
+footer{text-align:center;color:#8192b7;padding:25px;font-size:13px}#toast{position:fixed;bottom:16px;left:16px;right:16px;max-width:600px;margin:auto;background:#24365c;border:1px solid #7186b8;padding:13px;border-radius:10px;display:none;z-index:99}
+.certificate{background:#fff;color:#172344;border:12px double #6555bd;padding:30px;text-align:center;border-radius:8px}.certificate h2{color:#43368f}.certificate p{color:#26365c}.certname{font-size:30px;color:#43368f;font-weight:bold;margin:25px}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border:1px solid var(--line);padding:10px;text-align:right}th{color:var(--blue)}
+@media(max-width:600px){.container{padding:10px}.panel,.welcome,.article{padding:14px}.certname{font-size:23px}}
+@media print{body{background:#fff}.no-print,header,footer{display:none!important}#certificateView{display:block!important}.certificate{border-color:#6555bd}}
 </style>
 </head>
 <body>
 <header><div class="logo">🛡️</div><h1>درعك الرقمي</h1><p>DIGITAL SHIELD</p><p>معًا نحو عالم رقمي أكثر أمانًا ووعيًا</p></header>
 <main class="container">
 <section id="authView" class="panel">
-<h2>مرحبًا بك في درعك الرقمي</h2>
-<p>سجّل حسابك أو ادخل إلى حسابك لمتابعة تعلمك وحفظ تقدمك.</p>
-<div class="row">
-<div><label>الاسم الذي سيظهر على الشهادة</label><input id="displayName" maxlength="70" placeholder="اكتب اسمك"></div>
-<div><label>الفئة العمرية</label><select id="ageGroup"><option value="">اختر الفئة العمرية</option><option>أقل من 13 سنة</option><option>13–15 سنة</option><option>16–18 سنة</option><option>19–25 سنة</option><option>أكثر من 25 سنة</option></select></div>
-</div>
-<label>البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com">
-<label>كلمة المرور</label><input id="password" type="password" placeholder="6 أحرف على الأقل">
-<p class="muted">لا تشاركي كلمة المرور مع أي شخص.</p>
-<button class="btn primary" id="signupBtn">إنشاء حساب</button>
-<button class="btn" id="loginBtn">تسجيل الدخول</button>
-<p id="authStatus" class="muted"></p>
+<h2>مرحبًا بك في درعك الرقمي</h2><p>سجّل حسابك أو ادخل إلى حسابك لمتابعة تعلمك وحفظ تقدمك.</p>
+<div class="row"><div><label for="displayName">الاسم الذي سيظهر على الشهادة</label><input id="displayName" maxlength="70" placeholder="اكتب اسمك"></div><div><label for="ageGroup">الفئة العمرية</label><select id="ageGroup"><option value="">اختر الفئة العمرية</option><option>أقل من 13 سنة</option><option>13–15 سنة</option><option>16–18 سنة</option><option>19–25 سنة</option><option>أكثر من 25 سنة</option></select></div></div>
+<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com">
+<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
+<p class="muted">لا تشارك كلمة المرور أو رمز التحقق مع أي شخص.</p>
+<button class="btn primary" id="signupBtn" type="button">إنشاء حساب</button><button class="btn" id="loginBtn" type="button">تسجيل الدخول</button><p id="authStatus" role="status" aria-live="polite"></p>
 </section>
 <section id="appView" class="hidden">
-<div class="welcome">
-<div class="row">
-<div><h2 id="hello">أهلًا بك</h2><p>منصتك التعليمية للتعرف على الأمان الرقمي وحماية نفسك ومعلوماتك.</p></div>
-<div style="text-align:left"><span class="badge" id="userBadge">مستخدم</span><br><button class="btn" id="logoutBtn">تسجيل الخروج</button></div>
-</div>
-<div class="statgrid">
-<div class="stat"><b id="doneCount">0</b>موضوع مكتمل</div>
-<div class="stat"><b id="percent">0%</b>نسبة الإنجاز</div>
-<div class="stat"><b id="quizCount">0</b>اختبار ناجح</div>
-</div>
-<div class="progress"><div id="progressBar"></div></div>
-<p class="muted" id="remainingText"></p>
-</div>
-<div class="grid" style="margin-bottom:18px">
-<button class="action" data-page="progressPage">📊 متابعة التقدم</button>
-<button class="action" data-page="assistantPage">🤖 المساعد الرقمي</button>
-<button class="action" data-page="dictionaryPage">🔎 البحث والقاموس</button>
-<button class="action" data-page="certificatePage">🎓 شهادة الإنجاز</button>
-<button class="action" data-page="adminPage">🔒 لوحة الإدارة</button>
+<div class="welcome"><div class="row"><div><h2 id="hello">أهلًا بك</h2><p>منصتك التعليمية للتعرف على الأمان الرقمي وحماية نفسك ومعلوماتك.</p></div><div style="text-align:left"><span class="badge" id="userBadge">مستخدم</span><br><button class="btn" id="logoutBtn" type="button">تسجيل الخروج</button></div></div>
+<div class="statgrid"><div class="stat"><b id="doneCount">0</b>موضوع مكتمل</div><div class="stat"><b id="percent">0%</b>نسبة الإنجاز</div><div class="stat"><b id="quizCount">0</b>قسم اجتاز اختباره</div></div><div class="progress"><div id="progressBar"></div></div><p class="muted" id="remainingText"></p></div>
+<div class="grid menu no-print">
+<button class="action" data-page="progressPage">📊 متابعة التقدم</button><button class="action" data-page="assistantPage">🤖 المساعد الرقمي</button><button class="action" data-page="dictionaryPage">🔎 البحث والقاموس</button><button class="action" data-page="certificatePage">🎓 الشهادات</button><button class="action" data-page="adminPage">🔒 لوحة الإدارة</button>
 </div>
 <section id="homePage"><h2>الأقسام التعليمية</h2><div class="grid" id="sectionsGrid"></div></section>
-<section id="sectionPage" class="hidden">
-<button class="btn" data-home>← رجوع للأقسام</button>
-<h2 id="sectionTitle"></h2><p id="sectionDescription"></p><div id="topicsList"></div>
-<button class="btn primary" id="startQuizBtn">ابدأ اختبار هذا القسم (10 أسئلة)</button>
-</section>
-<section id="articlePage" class="hidden">
-<button class="btn" id="articleBack">← رجوع للموضوعات</button>
-<div class="article"><h2 id="articleTitle"></h2><div id="articleContent"></div>
-<button class="btn primary" id="markDoneBtn">تمت قراءة الموضوع ✓</button></div>
-</section>
-<section id="quizPage" class="hidden">
-<button class="btn" data-home>← الرئيسية</button><h2 id="quizTitle">اختبار القسم</h2><div id="quizBody"></div>
-</section>
-<section id="progressPage" class="hidden">
-<button class="btn" data-home>← الرئيسية</button><h2>متابعة التقدم</h2><div id="progressDetails"></div>
-</section>
-<section id="assistantPage" class="hidden">
-<button class="btn" data-home>← الرئيسية</button><h2>🤖 المساعد الرقمي</h2>
-<p>لا ترسل إليه كلمات مرور أو بيانات شخصية.</p>
-<div id="chatLog" class="article" style="min-height:180px"><p><b>المساعد:</b> أهلًا بك! اسألني عن كلمات المرور أو الخصوصية أو التصيد أو التنمر الإلكتروني.</p></div>
-<div class="row"><input id="chatInput" placeholder="اكتب سؤالك هنا"><button class="btn primary" id="sendChat">إرسال</button></div>
-<div id="suggestions"><button class="btn">كيف أحمي حسابي؟</button><button class="btn">ما هو التصيد الإلكتروني؟</button><button class="btn">ماذا أفعل عند التنمر؟</button></div>
-</section>
-<section id="dictionaryPage" class="hidden">
-<button class="btn" data-home>← الرئيسية</button><h2>البحث والقاموس الرقمي</h2>
-<input id="searchBox" placeholder="ابحث عن قسم أو موضوع أو مصطلح...">
-<div id="searchResults"></div><h3>قاموس المصطلحات</h3><div id="dictionary"></div>
-</section>
-<section id="certificatePage" class="hidden">
-<button class="btn" data-home>← الرئيسية</button><h2>شهادات المستويات</h2>
-<p>تظهر شهادة كل مستوى بعد اجتياز اختباره.</p>
-<div id="levelCertificates" class="grid"></div>
-<h2>الشهادة النهائية</h2><p id="certificateMessage"></p>
-<div id="certificateView" class="hidden">
-<div class="certificate"><div style="font-size:38px">🛡️</div><h2>شهادة إنجاز</h2>
-<p>DIGITAL SHIELD | درعك الرقمي</p><p>تشهد منصة درعك الرقمي بأن</p>
-<div class="certname" id="certName"></div>
-<p>قد أتم متطلبات التعلم واجتاز الاختبارات بنجاح.</p><p id="certDate"></p></div>
-<button class="btn primary no-print" id="printCertificate">طباعة / حفظ PDF</button>
-</div>
-</section>
-<section id="adminPage" class="hidden">
-<button class="btn" data-home>← الرئيسية</button><h2>لوحة الإدارة</h2>
-<div id="adminContent">جارٍ التحقق من صلاحيات الحساب...</div>
-</section>
-</section>
-</main>
-<footer>© 2026 Digital Shield | درعك الرقمي</footer><div id="toast"></div>
+<section id="sectionPage" class="hidden"><button class="btn" data-home>← رجوع للأقسام</button><h2 id="sectionTitle"></h2><p id="sectionDescription"></p><div id="topicsList"></div><button class="btn primary" id="startQuizBtn">ابدأ اختبار هذا القسم (10 أسئلة)</button></section>
+<section id="articlePage" class="hidden"><button class="btn" id="articleBack">← رجوع للموضوعات</button><div class="article"><div class="lesson-visual" id="lessonIcon">📘</div><h2 id="articleTitle"></h2><div id="articleContent"></div><button class="btn primary" id="markDoneBtn">تمت قراءة الموضوع ✓</button></div></section>
+<section id="quizPage" class="hidden"><button class="btn" data-home>← الرئيسية</button><h2 id="quizTitle">اختبار القسم</h2><div id="quizBody"></div></section>
+<section id="progressPage" class="hidden"><button class="btn" data-home>← الرئيسية</button><h2>متابعة التقدم</h2><div id="progressDetails"></div></section>
+<section id="assistantPage" class="hidden"><button class="btn" data-home>← الرئيسية</button><h2>🤖 المساعد الرقمي</h2><p>لا ترسل إليه كلمات مرور أو بيانات شخصية. المساعد هنا يقدم إرشادات تعليمية عامة.</p><div id="chatLog" class="article" style="min-height:150px"><p><b>المساعد:</b> أهلًا بك! اسألني عن كلمات المرور أو الخصوصية أو التصيد أو التنمر الإلكتروني.</p></div><div class="row"><input id="chatInput" placeholder="اكتب سؤالك هنا"><button class="btn primary" id="sendChat">إرسال</button></div><div id="suggestions"><button class="btn" data-question="كيف أحمي حسابي؟">كيف أحمي حسابي؟</button><button class="btn" data-question="ما هو التصيد الإلكتروني؟">ما هو التصيد الإلكتروني؟</button><button class="btn" data-question="ماذا أفعل عند التنمر؟">ماذا أفعل عند التنمر؟</button></div></section>
+<section id="dictionaryPage" class="hidden"><button class="btn" data-home>← الرئيسية</button><h2>البحث والقاموس الرقمي</h2><input id="searchBox" placeholder="ابحث عن قسم أو موضوع أو مصطلح..."><div id="searchResults"></div><h3>قاموس المصطلحات</h3><div id="dictionary"></div></section>
+<section id="certificatePage" class="hidden"><button class="btn" data-home>← الرئيسية</button><h2>شهادات المستويات</h2><p>تظهر شهادة كل قسم بعد اجتياز اختباره بنسبة 60% على الأقل.</p><div id="levelCertificates" class="grid"></div><h2>الشهادة النهائية</h2><p id="certificateMessage"></p><div id="certificateView" class="hidden"><div class="certificate"><div style="font-size:38px">🛡️</div><h2>شهادة إنجاز</h2><p>DIGITAL SHIELD | درعك الرقمي</p><p>تشهد منصة درعك الرقمي بأن</p><div class="certname" id="certName"></div><p>قد أتم متطلبات التعلم واجتاز اختبارات المنصة بنجاح.</p><p id="certDate"></p></div><button class="btn primary no-print" id="printCertificate">طباعة / حفظ PDF</button></div></section>
+<section id="adminPage" class="hidden"><button class="btn" data-home>← الرئيسية</button><h2>لوحة الإدارة</h2><p id="adminNotice">تعرض لوحة الإدارة بيانات المستخدمين فقط للحسابات المصرح لها من إعدادات Firebase.</p><button class="btn" id="loadUsersBtn">تحميل المستخدمين</button><div id="usersTable"></div></section>
+</section></main><footer>© 2026 Digital Shield | درعك الرقمي</footer><div id="toast" role="status" aria-live="polite"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -155,40 +89,42 @@ const raw=[
 ["🎓","أكاديمية درعك الرقمي","تعلم وتدرب على الوعي الرقمي.",[["مصطلحات رقمية","التشفير والخصوصية والتصيد والمصادقة.","تعلم مصطلحًا كل يوم."],["نصائح يومية","راجع إعدادات حساباتك بانتظام.","اجعل السلامة عادة يومية."],["اختبر معلوماتك","راجع ما تعلمته عن الأمان.","ناقش الإجابات مع معلمك."]]]
 ];
 const sections=raw.map(s=>({icon:s[0],name:s[1],desc:s[2],topics:s[3]}));
-let user=null,profile=null,progress={completed:[],passed:[],quizResults:{},quizDrafts:{}};
-let currentSection=0,currentTopic=0,quizQuestions=[],quizIndex=0,quizAnswers=[];
 const $=id=>document.getElementById(id);
-const showToast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3200)};
+let user=null,profile=null,progress={completed:[],passed:[],quizResults:{}},currentSection=0,currentTopic=0,quizQuestions=[],quizIndex=0,quizAnswers=[];
+const totalTopics=()=>sections.reduce((n,s)=>n+s.topics.length,0),topicKey=(a,b)=>a+"-"+b;
 const userRef=()=>doc(db,"users",user.uid);
-const totalTopics=()=>sections.reduce((n,s)=>n+s.topics.length,0);
-const topicKey=(a,b)=>a+"-"+b;
-const escapeHtml=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-[c]));
-function showAuth(){$('authView').classList.remove('hidden');$('appView').classList.add('hidden')}
-function showApp(){$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("hello").textContent="أهلًا، "+(profile?.name||"");$("userBadge").textContent=profile?.role==="admin"?"أدمن":"مستخدم";renderSections();updateProgress()}
-async function saveProgress(){if(!user)return;try{await setDoc(userRef(),{progress,updatedAt:serverTimestamp()},{merge:true})}catch(e){console.error(e);showToast("تعذر حفظ التقدم")}}
-$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(err){$("authStatus").textContent="بيانات الدخول غير صحيحة"}};
-$("signupBtn").onclick=async()=>{const name=$("displayName").value.trim(),ageGroup=$("ageGroup").value,email=$("email").value.trim(),pass=$("password").value;if(!name)return $("authStatus").textContent="اكتبي الاسم";if(pass.length<6)return $("authStatus").textContent="كلمة المرور 6 أحرف على الأقل";try{const c=await createUserWithEmailAndPassword(auth,email,pass);await setDoc(doc(db,"users",c.user.uid),{name,ageGroup,email,role:"student",progress:{completed:[],passed:[],quizResults:{},quizDrafts:{}},createdAt:serverTimestamp()})}catch(err){$("authStatus").textContent="حصلت مشكلة، يمكن الإيميل مستخدم قبل كده"}};
-$("logoutBtn").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,async u=>{user=u;if(!u){profile=null;return showAuth()}try{const snap=await getDoc(userRef());if(!snap.exists()){profile={name:u.email,role:"student"};progress={completed:[],passed:[],quizResults:{},quizDrafts:{}};await setDoc(userRef(),{name:profile.name,email:u.email,role:"student",progress,createdAt:serverTimestamp()})}else{profile=snap.data();progress=profile.progress||{completed:[],passed:[],quizResults:{},quizDrafts:{}};progress.completed??=[];progress.passed??=[];progress.quizResults??={};progress.quizDrafts??={}}showApp()}catch(e){console.error(e);showToast("تعذر تحميل الحساب")}});
-function updateProgress(){const done=progress.completed.length,total=totalTopics(),pct=total?Math.round(done/total*100):0,set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set("doneCount",done+" / "+total);set("percent",pct+"%");set("quizCount",progress.passed.length);set("remainingText","باقي "+(total-done)+" موضوع");const bar=$("progressBar");if(bar)bar.style.width=pct+"%"}
-function renderSections(){$("sectionsGrid").innerHTML=sections.map((s,i)=>{const done=s.topics.filter((_,j)=>progress.completed.includes(topicKey(i,j))).length;return `<div class="card"><div class="icon">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p><p><b>${done} / ${s.topics.length}</b> مكتمل</p><button class="btn" onclick="openSection(${i})">فتح القسم</button></div>`}).join("")}
-window.openSection=i=>{currentSection=i;const s=sections[i];$("sectionsGrid").classList.add("hide");$("sectionView").classList.remove("hide");$("quizView").classList.add("hide");$("sectionTitle").textContent=s.icon+" "+s.name;$("topicsList").innerHTML=s.topics.map((t,j)=>`<div class="topic"><b>${progress.completed.includes(topicKey(i,j))?"✅":"📘"} ${t[0]}</b><button class="btn" onclick="openTopic(${j})">قراءة</button></div>`).join("");$("topicView").innerHTML="";window.scrollTo(0,0)};
-window.backSections=()=>{$("sectionView").classList.add("hide");$("quizView").classList.add("hide");$("sectionsGrid").classList.remove("hide");renderSections();updateProgress()};
-window.openTopic=j=>{currentTopic=j;const t=sections[currentSection].topics[j];$("topicView").innerHTML=`<div class="card" style="margin-top:18px"><h3>${t[0]}</h3><p>${t[1]}</p><p><b>نصيحة:</b> ${t[2]}</p><button class="btn" onclick="completeTopic()">إتمام الموضوع</button></div>`;$("topicView").scrollIntoView({behavior:"smooth"})};
-window.completeTopic=async()=>{const k=topicKey(currentSection,currentTopic);if(!progress.completed.includes(k))progress.completed.push(k);await saveProgress();updateProgress();openSection(currentSection);showToast("أحسنت، تم إتمام الموضوع")};
-function makeQuiz(){const s=sections[currentSection];return s.topics.map((t,i)=>({q:"ما الفكرة الأساسية في موضوع «"+t[0]+"»؟",options:[t[2],"مشاركة كلمة المرور مع الآخرين","الضغط على أي رابط دون تحقق","نشر المعلومات الشخصية علنًا"],answer:0})).sort(()=>Math.random()-.5)}
-window.startQuiz=()=>{quizQuestions=makeQuiz();quizIndex=0;quizAnswers=Array(quizQuestions.length).fill(null);$("sectionView").classList.add("hide");$("quizView").classList.remove("hide");renderQuiz()};
-function renderQuiz(){const q=quizQuestions[quizIndex];$("quizTitle").textContent="اختبار: "+sections[currentSection].name;$("quizBody").innerHTML=`<p><b>السؤال ${quizIndex+1} من ${quizQuestions.length}</b></p><h3>${q.q}</h3>`+q.options.map((o,i)=>`<button class="option ${quizAnswers[quizIndex]===i?"selected":""}" onclick="choose(${i})">${o}</button>`).join("")+`<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="moveQuiz(-1)" ${quizIndex===0?"disabled":""}>السابق</button>${quizIndex<quizQuestions.length-1?`<button class="btn" onclick="moveQuiz(1)">التالي</button>`:`<button class="btn" onclick="finishQuiz()">إنهاء الاختبار</button>`}</div>`}
-window.choose=i=>{quizAnswers[quizIndex]=i;renderQuiz()};
-window.moveQuiz=d=>{quizIndex=Math.max(0,Math.min(quizQuestions.length-1,quizIndex+d));renderQuiz()};
-window.finishQuiz=async()=>{if(quizAnswers.includes(null))return showToast("أجب عن كل الأسئلة أولًا");let score=0;quizQuestions.forEach((q,i)=>{if(quizAnswers[i]===q.answer)score++});const pct=Math.round(score/quizQuestions.length*100);progress.quizResults[currentSection]={score,total:quizQuestions.length,pct};if(pct>=60&&!progress.passed.includes(currentSection))progress.passed.push(currentSection);await saveProgress();$("quizBody").innerHTML=`<h3>نتيجتك: ${score} / ${quizQuestions.length} (${pct}%)</h3><p>${pct>=60?"🎉 ناجح، أحسنت!":"حاول مرة أخرى بعد مراجعة الموضوعات."}</p><button class="btn" onclick="openSection(${currentSection})">العودة للقسم</button>`};
-async function loadUsers(){try{const snap=await getDocs(collection(db,"users"));let rows="";snap.forEach(d=>{const u=d.data(),done=u.progress?.completed?.length||0;rows+=`<tr><td>${escapeHtml(u.name||"")}</td><td>${escapeHtml(u.email||"")}</td><td>${u.role==="admin"?"طالب":"مدير"}</td><td>${done} / ${totalTopics()}</td></tr>`});$("usersTable").innerHTML=`<table><tr><th>الاسم</th><th>البريد</th><th>الدور</th><th>التقدم</th></tr>${rows}</table>`}catch(e){console.error(e);$("usersTable").textContent="تعذر تحميل المستخدمين، تأكد من قواعد Firestore"}}
+const escapeHtml=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){$("toast").textContent=m;$("toast").style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").style.display="none",3500)}
+function status(m){$("authStatus").textContent=m}
+function showAuth(){ $("authView").classList.remove("hidden");$("appView").classList.add("hidden"); }
+function showPage(id){["homePage","sectionPage","articlePage","quizPage","progressPage","assistantPage","dictionaryPage","certificatePage","adminPage"].forEach(p=>$(p).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo(0,0);if(id==="progressPage")renderProgress();if(id==="certificatePage")renderCertificates();if(id==="dictionaryPage")renderDictionary();if(id==="adminPage")$("usersTable").textContent="اضغطي تحميل المستخدمين إذا كان حسابك مخولًا في قواعد Firestore."}
+function showApp(){ $("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("hello").textContent="أهلًا، "+(profile?.name||"");$("userBadge").textContent=profile?.role==="admin"?"إدارة":"مستخدم";renderSections();updateProgress();showPage("homePage")}
+async function saveProgress(){if(!user)return;try{await setDoc(userRef(),{progress,updatedAt:serverTimestamp()},{merge:true})}catch(e){console.error(e);toast("تعذر حفظ التقدم. راجعي قواعد Firestore.")}}
+function updateProgress(){let done=progress.completed.length,total=totalTopics(),pct=Math.round(done/total*100);$("doneCount").textContent=done+" / "+total;$("percent").textContent=pct+"%";$("quizCount").textContent=progress.passed.length;$("remainingText").textContent="باقي "+(total-done)+" موضوع";$("progressBar").style.width=pct+"%"}
+function renderSections(){$("sectionsGrid").innerHTML=sections.map((s,i)=>{let done=s.topics.filter((_,j)=>progress.completed.includes(topicKey(i,j))).length;return `<button class="card" data-section="${i}"><span class="emoji">${s.icon}</span><h3>${s.name}</h3><p>${s.desc}</p><p><b>${done} / ${s.topics.length}</b> مكتمل</p></button>`}).join("");document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>openSection(Number(b.dataset.section)))}
+function openSection(i){currentSection=i;let s=sections[i];$("sectionTitle").textContent=s.icon+" "+s.name;$("sectionDescription").textContent=s.desc;$("topicsList").innerHTML=s.topics.map((t,j)=>`<button class="topic" data-topic="${j}">${progress.completed.includes(topicKey(i,j))?"✅":"📘"} ${t[0]} <span>قراءة ←</span></button>`).join("");document.querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>openTopic(Number(b.dataset.topic)));showPage("sectionPage")}
+function openTopic(j){currentTopic=j;let t=sections[currentSection].topics[j];$("articleTitle").textContent=t[0];$("lessonIcon").textContent=sections[currentSection].icon;$("articleContent").innerHTML=`<p>${escapeHtml(t[1])}</p><div class="tip"><b>نصيحة مهمة:</b><p>${escapeHtml(t[2])}</p></div><p>تذكّر أن الوعي الرقمي يبدأ بالتفكير قبل الضغط أو المشاركة، وبالرجوع إلى شخص موثوق عند الشك.</p>`;$("markDoneBtn").textContent=progress.completed.includes(topicKey(currentSection,j))?"تم إكمال الموضوع ✓":"تمت قراءة الموضوع ✓";showPage("articlePage")}
+$("markDoneBtn").onclick=async()=>{let k=topicKey(currentSection,currentTopic);if(!progress.completed.includes(k))progress.completed.push(k);await saveProgress();updateProgress();renderSections();toast("أحسنت، تم حفظ إتمام الموضوع");openSection(currentSection)};
+function makeQuiz(){let s=sections[currentSection],qs=[];s.topics.forEach(t=>qs.push({q:"ما النصيحة الصحيحة المتعلقة بموضوع «"+t[0]+"»؟",correct:t[2],wrong:["مشاركة المعلومات الشخصية علنًا","الضغط على الروابط دون التحقق","تجاهل إعدادات الأمان"]}));while(qs.length<10){let t=s.topics[qs.length%s.topics.length];qs.push({q:"أي عبارة تعبّر بشكل أفضل عن «"+t[0]+"»؟",correct:t[1],wrong:["لا حاجة إلى حماية الحسابات","من الأفضل مشاركة رموز الدخول","كل ما يظهر على الإنترنت صحيح"]})}return qs.slice(0,10).map(q=>{let options=[q.correct,...q.wrong].sort(()=>Math.random()-.5);return {q:q.q,options,answer:options.indexOf(q.correct)}})}
+function startQuiz(){quizQuestions=makeQuiz();quizIndex=0;quizAnswers=Array(quizQuestions.length).fill(null);showPage("quizPage");renderQuiz()}
+function renderQuiz(){let q=quizQuestions[quizIndex];$("quizTitle").textContent="اختبار: "+sections[currentSection].name;$("quizBody").innerHTML=`<p><b>السؤال ${quizIndex+1} من ${quizQuestions.length}</b></p><div class="progress"><div style="width:${(quizIndex+1)*10}%"></div></div><h3>${escapeHtml(q.q)}</h3>`+q.options.map((o,i)=>`<button class="choice ${quizAnswers[quizIndex]===i?"selected":""}" data-choice="${i}">${escapeHtml(o)}</button>`).join("")+`<div class="row"><button class="btn" id="prevQ" ${quizIndex===0?"disabled":""}>السابق</button><button class="btn primary" id="nextQ">${quizIndex===9?"إنهاء الاختبار":"التالي"}</button></div>`;document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{quizAnswers[quizIndex]=Number(b.dataset.choice);renderQuiz()});$("prevQ").onclick=()=>{quizIndex--;renderQuiz()};$("nextQ").onclick=()=>{if(quizAnswers[quizIndex]===null)return toast("اختاري إجابة أولًا");if(quizIndex<9){quizIndex++;renderQuiz()}else finishQuiz()}}
+async function finishQuiz(){let score=quizQuestions.reduce((n,q,i)=>n+(quizAnswers[i]===q.answer?1:0),0),pct=Math.round(score/10*100);progress.quizResults[currentSection]={score,total:10,pct,date:new Date().toISOString()};if(pct>=60&&!progress.passed.includes(currentSection))progress.passed.push(currentSection);await saveProgress();updateProgress();$("quizBody").innerHTML=`<div class="panel"><h3>نتيجتك: ${score} / 10 (${pct}%)</h3><p>${pct>=60?"🎉 مبروك! اجتزت اختبار القسم.":"حاول مرة أخرى بعد مراجعة الدروس
+تحتاج إلى 60% للنجاح."}</p><button class="btn primary" id="retryQuiz">إعادة الاختبار</button><button class="btn" id="backSection">العودة للقسم</button></div>`;$("retryQuiz").onclick=startQuiz;$("backSection").onclick=()=>openSection(currentSection)}
+function renderProgress(){let html=`<div class="statgrid"><div class="stat"><b>${progress.completed.length}</b>موضوع مكتمل</div><div class="stat"><b>${progress.passed.length}</b>اختبار ناجح</div></div>`;html+=sections.map((s,i)=>{let n=s.topics.filter((_,j)=>progress.completed.includes(topicKey(i,j))).length,r=progress.quizResults[i];return `<div class="panel"><h3>${s.icon} ${s.name}</h3><p>الدروس المكتملة: ${n} من ${s.topics.length}</p><p>نتيجة الاختبار: ${r?r.pct+"%":"لم يتم الاختبار بعد"}</p></div>`}).join("");$("progressDetails").innerHTML=html}
+function renderCertificates(){let name=escapeHtml(profile?.name||"المتعلم");$("levelCertificates").innerHTML=sections.map((s,i)=>{let passed=progress.passed.includes(i);return `<div class="panel"><h3>${s.icon} ${s.name}</h3><p>${passed?"✅ اجتزت الاختبار":"🔒 لم يتم اجتياز الاختبار بعد"}</p>${passed?`<button class="btn primary" data-cert="${i}">عرض شهادة المستوى</button>`:""}</div>`}).join("");document.querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>printLevel(Number(b.dataset.cert)));let all=progress.passed.length===sections.length&&progress.completed.length===totalTopics();$("certificateMessage").textContent=all?"مبروك! أصبحت الشهادة النهائية متاحة.":"أكملي جميع الموضوعات واجتازي اختبارات الأقسام العشرين لفتح الشهادة النهائية."; $("certificateView").classList.toggle("hidden",!all);if(all){$("certName").textContent=profile?.name||"المتعلم";$("certDate").textContent="تاريخ الإصدار: "+new Date().toLocaleDateString("ar-EG")}}
+function printLevel(i){let s=sections[i],w=window.open("","_blank");if(!w)return toast("اسمحي بفتح نافذة الطباعة من المتصفح");w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>شهادة مستوى</title><style>body{font-family:Arial;text-align:center;padding:50px;color:#172344}.c{border:12px double #6555bd;padding:45px}h1{color:#43368f}.name{font-size:30px;color:#43368f;font-weight:bold;margin:35px}</style><div class="c"><h1>🛡️ شهادة اجتياز مستوى</h1><h2>درعك الرقمي | DIGITAL SHIELD</h2><p>تشهد المنصة بأن</p><div class="name">${escapeHtml(profile?.name||"المتعلم")}</div><p>قد اجتاز اختبار مستوى ${escapeHtml(s.name)} بنجاح.</p><p>${new Date().toLocaleDateString("ar-EG")}</p></div><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()}
+$("printCertificate").onclick=()=>window.print();
+function renderDictionary(){let terms=[["التصيد الإلكتروني","محاولة خداع للحصول على معلومات حساسة."],["المصادقة الثنائية","وسيلة تحقق إضافية عند تسجيل الدخول."],["الخصوصية الرقمية","التحكم في المعلومات الشخصية على الإنترنت."],["التشفير","تحويل البيانات إلى صيغة لا تُقرأ دون مفتاح مناسب."],["الهوية الرقمية","المعلومات والأنشطة التي تمثل الشخص على الإنترنت."],["التخزين السحابي","حفظ الملفات على خوادم يمكن الوصول إليها عبر الإنترنت."],["إنترنت الأشياء","أجهزة متصلة بالإنترنت تتبادل البيانات."],["النسخ الاحتياطي","إنشاء نسخة إضافية من الملفات المهمة."]];$("dictionary").innerHTML=terms.map(t=>`<div class="topic"><b>${t[0]}</b><p>${t[1]}</p></div>`).join("");$("searchBox").oninput=e=>{let q=e.target.value.trim().toLowerCase(),matches=[];sections.forEach((s,i)=>{if(s.name.toLowerCase().includes(q)&&q)matches.push(`<button class="topic" data-s="${i}">${s.name}</button>`);s.topics.forEach((t,j)=>{if(q&&(t[0].toLowerCase().includes(q)||t[1].toLowerCase().includes(q)))matches.push(`<button class="topic" data-s="${i}" data-t="${j}">${s.name} — ${t[0]}</button>`)})});$("searchResults").innerHTML=q?(matches.join("")||"<p>لا توجد نتائج.</p>"):"";document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{openSection(Number(b.dataset.s));if(b.dataset.t!==undefined)openTopic(Number(b.dataset.t))})}}
+function answerAssistant(q){q=q.toLowerCase();if(q.includes("كلمة")||q.includes("حساب"))return "استخدمي كلمة مرور طويلة وفريدة، وفعّلي المصادقة الثنائية، ولا تشاركي رمز الدخول مع أي شخص.";if(q.includes("تصيد")||q.includes("رابط"))return "التصيد محاولة خداع برسالة أو صفحة مزيفة. لا تفتحي الرابط، وافحصي عنوان المرسل، وادخلي للموقع من عنوانه الرسمي.";if(q.includes("تنمر")||q.includes("إساءة"))return "لا تردي بالإساءة. احتفظي بما يوضح المشكلة، واستخدمي أدوات الحظر والإبلاغ، واطلبي مساعدة شخص بالغ موثوق.";if(q.includes("خصوص"))return "قللي المعلومات المنشورة، وراجعي من يستطيع رؤية حسابك، ولا تشاركي موقعك أو بياناتك الحساسة.";return "أقدر أساعدك بإرشادات عامة عن حماية الحسابات والخصوصية والتصيد والتنمر والتصفح الآمن. لا تكتبي أي بيانات شخصية هنا."}
+function sendChat(){let q=$("chatInput").value.trim();if(!q)return;let p=document.createElement("p");p.innerHTML="<b>أنت:</b> "+escapeHtml(q);$("chatLog").appendChild(p);let a=document.createElement("p");a.innerHTML="<b>المساعد:</b> "+escapeHtml(answerAssistant(q));$("chatLog").appendChild(a);$("chatInput").value="";$("chatLog").scrollTop=$("chatLog").scrollHeight}
+$("sendChat").onclick=sendChat;$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});document.querySelectorAll("[data-question]").forEach(b=>b.onclick=()=>{$("chatInput").value=b.dataset.question;sendChat()});
+async function loadUsers(){try{if(profile?.role!=="admin"){ $("usersTable").textContent="هذا الحساب ليس لديه صلاحية إدارة. يجب ضبط صلاحية الإدارة من جهة آمنة في Firebase.";return}let snap=await getDocs(collection(db,"users")),rows="";snap.forEach(d=>{let u=d.data(),done=u.progress?.completed?.length||0;rows+=`<tr><td>${escapeHtml(u.name||"")}</td><td>${escapeHtml(u.email||"")}</td><td>${done} / ${totalTopics()}</td></tr>`});$("usersTable").innerHTML=`<table><tr><th>الاسم</th><th>البريد</th><th>التقدم</th></tr>${rows}</table>`}catch(e){console.error(e);$("usersTable").textContent="تعذر تحميل المستخدمين. راجعي قواعد Firestore وصلاحيات الإدارة."}}
+$("loadUsersBtn").onclick=loadUsers;
+function firebaseMessage(e){const code=e?.code||"";const map={"auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.","auth/missing-password":"اكتبي كلمة المرور.","auth/weak-password":"كلمة المرور يجب أن تكون 6 أحرف على الأقل.","auth/email-already-in-use":"هذا البريد مسجل بالفعل. سجّلي الدخول بدل إنشاء حساب جديد.","auth/user-not-found":"لا يوجد حساب بهذا البريد.","auth/wrong-password":"كلمة المرور غير صحيحة.","auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة.","auth/too-many-requests":"محاولات كثيرة. انتظري قليلًا ثم حاولي مجددًا.","auth/network-request-failed":"تحققي من اتصال الإنترنت.","auth/operation-not-allowed":"تسجيل البريد وكلمة المرور غير مفعّل في Firebase.","permission-denied":"Firebase رفض العملية بسبب قواعد الصلاحيات."};return map[code]||("تعذر إكمال العملية ("+(code||"خطأ غير معروف")+")")}
+$("signupBtn").onclick=async()=>{let name=$("displayName").value.trim(),ageGroup=$("ageGroup").value,email=$("email").value.trim(),pass=$("password").value;if(!name)return status("اكتبي الاسم الذي سيظهر على الشهادة.");if(!email)return status("اكتبي البريد الإلكتروني.");if(pass.length<6)return status("كلمة المرور يجب ألا تقل عن 6 أحرف.");$("signupBtn").disabled=true;status("جارٍ إنشاء الحساب...");try{let c=await createUserWithEmailAndPassword(auth,email,pass);profile={name,ageGroup,role:"student"};progress={completed:[],passed:[],quizResults:{}};await setDoc(doc(db,"users",c.user.uid),{name,ageGroup,email,role:"student",progress,createdAt:serverTimestamp()});toast("تم إنشاء الحساب بنجاح")}catch(e){console.error(e);status(firebaseMessage(e));if(auth.currentUser)await signOut(auth)}finally{$("signupBtn").disabled=false}};
+$("loginBtn").onclick=async()=>{let email=$("email").value.trim(),pass=$("password").value;if(!email||!pass)return status("اكتبي البريد الإلكتروني وكلمة المرور.");$("loginBtn").disabled=true;status("جارٍ تسجيل الدخول...");try{await signInWithEmailAndPassword(auth,email,pass);status("تم تسجيل الدخول.")}catch(e){console.error(e);status(firebaseMessage(e))}finally{$("loginBtn").disabled=false}};
+$("logoutBtn").onclick=async()=>{try{await signOut(auth)}catch(e){toast(firebaseMessage(e))}};
+onAuthStateChanged(auth,async u=>{user=u;if(!u){profile=null;progress={completed:[],passed:[],quizResults:{}};showAuth();return}try{let snap=await getDoc(userRef());if(!snap.exists()){profile={name:u.email||"مستخدم",role:"student"};progress={completed:[],passed:[],quizResults:{}};await setDoc(userRef(),{name:profile.name,email:u.email||"",role:"student",progress,createdAt:serverTimestamp()})}else{profile=snap.data();progress=profile.progress||{completed:[],passed:[],quizResults:{}};progress.completed=Array.isArray(progress.completed)?progress.completed:[];progress.passed=Array.isArray(progress.passed)?progress.passed:[];progress.quizResults=progress.quizResults||{}}showApp()}catch(e){console.error(e);showAuth();status("تم تسجيل الدخول لكن تعذر تحميل بيانات الحساب. راجعي قواعد Firestore: "+firebaseMessage(e))}});
+document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>showPage("homePage"));document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));$("startQuizBtn").onclick=startQuiz;$("articleBack").onclick=()=>openSection(currentSection);
 </script>
-</body>
-</html>
-
-
-
-
-
+</body></html>
